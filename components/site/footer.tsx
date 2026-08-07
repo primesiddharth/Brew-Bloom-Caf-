@@ -1,9 +1,20 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Coffee, MapPin, Phone, Mail, Instagram, Facebook, Twitter, Youtube, Send } from 'lucide-react';
-import { cafeInfo } from '@/lib/data';
-import { navLinks } from '@/lib/nav';
+import Link from "next/link";
+import {
+  Coffee,
+  MapPin,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook,
+  Twitter,
+  Youtube,
+  Send,
+  ArrowUpRight,
+} from "lucide-react";
+import { cafeInfo } from "@/lib/data";
+import { navLinks } from "@/lib/nav";
 
 export default function Footer() {
   return (
@@ -11,7 +22,7 @@ export default function Footer() {
       <div className="absolute inset-0 bg-grain opacity-[0.04]" />
       <div className="absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl" />
 
-      <div className="container-cafe relative z-10 py-16 md:py-20">
+      <div className="container-cafe relative z-10 mt-10 py-16 md:py-6">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -30,15 +41,31 @@ export default function Footer() {
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-cream-200/70">
               A premium artisan cafe in the heart of Banjara Hills, Hyderabad.
-              Single-origin coffee, fresh bakery, and warm hospitality since{' '}
+              Single-origin coffee, fresh bakery, and warm hospitality since{" "}
               {cafeInfo.established}.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[
-                { icon: Instagram, href: cafeInfo.social.instagram, label: 'Instagram' },
-                { icon: Facebook, href: cafeInfo.social.facebook, label: 'Facebook' },
-                { icon: Twitter, href: cafeInfo.social.twitter, label: 'Twitter' },
-                { icon: Youtube, href: cafeInfo.social.youtube, label: 'YouTube' },
+                {
+                  icon: Instagram,
+                  href: cafeInfo.social.instagram,
+                  label: "Instagram",
+                },
+                {
+                  icon: Facebook,
+                  href: cafeInfo.social.facebook,
+                  label: "Facebook",
+                },
+                {
+                  icon: Twitter,
+                  href: cafeInfo.social.twitter,
+                  label: "Twitter",
+                },
+                {
+                  icon: Youtube,
+                  href: cafeInfo.social.youtube,
+                  label: "YouTube",
+                },
               ].map((s) => (
                 <a
                   key={s.label}
@@ -59,7 +86,7 @@ export default function Footer() {
             <h3 className="font-serif text-base font-semibold text-cream-50">
               Explore
             </h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-5 grid w-fit grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -85,13 +112,19 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                <a href={`tel:${cafeInfo.phone}`} className="hover:text-gold-300">
+                <a
+                  href={`tel:${cafeInfo.phone}`}
+                  className="hover:text-gold-300"
+                >
                   {cafeInfo.phoneDisplay}
                 </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                <a href={`mailto:${cafeInfo.email}`} className="hover:text-gold-300">
+                <a
+                  href={`mailto:${cafeInfo.email}`}
+                  className="hover:text-gold-300"
+                >
                   {cafeInfo.email}
                 </a>
               </li>
@@ -129,7 +162,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream-200/10 pt-8 text-center text-xs text-cream-200/50 sm:flex-row sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream-200/10 pt-8 text-center text-xs text-cream-200/50 sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {cafeInfo.name}. Crafted with love
             in Hyderabad.
@@ -137,6 +170,21 @@ export default function Footer() {
           <p className="flex items-center gap-1.5">
             <Coffee className="h-3.5 w-3.5 text-gold-400" />
             Where every cup blooms
+          </p>
+          {/* Credit */}
+          <p className="flex flex-wrap font-body text-xs text-cream-200/50 items-center justify-center gap-1.5 lg:justify-start">
+            <span>Made with</span>
+            <span className="animate-pulse text-red-500">❤</span>
+            <span>by</span>
+            <a
+              href="https://creyotech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 font-medium hover:underline  transition-colors duration-300 hover:text-amber-400"
+            >
+              Creyotech IT Services
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </p>
         </div>
       </div>
