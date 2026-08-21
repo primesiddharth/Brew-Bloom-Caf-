@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Coffee,
   Croissant,
@@ -22,7 +22,7 @@ import {
   MapPin,
   Phone,
   Instagram,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   cafeInfo,
   menuItems,
@@ -34,49 +34,49 @@ import {
   galleryImages,
   instagramFeed,
   heroImages,
-} from '@/lib/data';
-import Reveal from '@/components/site/reveal';
-import SectionHeading from '@/components/site/section-heading';
-import MenuCard from '@/components/site/menu-card';
-import AnimatedCounter from '@/components/site/animated-counter';
+} from "@/lib/data";
+import Reveal from "@/components/site/reveal";
+import SectionHeading from "@/components/site/section-heading";
+import MenuCard from "@/components/site/menu-card";
+import AnimatedCounter from "@/components/site/animated-counter";
 
 const featuredCoffee = menuItems.filter((i) =>
-  ['e1', 'c1', 'l1', 's1', 'cd1', 'm1'].includes(i.id)
+  ["e1", "c1", "l1", "s1", "cd1", "m1"].includes(i.id),
 );
 const featuredFood = menuItems.filter((i) =>
-  ['b1', 'sw1', 'pastry1', 'd1', 'ck1', 'p1'].includes(i.id)
+  ["b1", "sw1", "pastry1", "d1", "ck1", "p1"].includes(i.id),
 );
 
 const whyChoose = [
   {
     icon: Coffee,
-    title: 'Single-Origin Beans',
-    text: 'Beans roasted weekly from the Araku Valley and Chikmagalur estates, never older than 14 days.',
+    title: "Single-Origin Beans",
+    text: "Beans roasted weekly from the Araku Valley and Chikmagalur estates, never older than 14 days.",
   },
   {
     icon: ChefHat,
-    title: 'Scratch Kitchen',
-    text: 'Every dish, sauce, and pastry is made in-house from locally sourced seasonal produce.',
+    title: "Scratch Kitchen",
+    text: "Every dish, sauce, and pastry is made in-house from locally sourced seasonal produce.",
   },
   {
     icon: Leaf,
-    title: 'Garden Seating',
-    text: 'Lakeside outdoor garden lounge with greenery, string lights, and a calm evening breeze.',
+    title: "Garden Seating",
+    text: "Lakeside outdoor garden lounge with greenery, string lights, and a calm evening breeze.",
   },
   {
     icon: Award,
-    title: 'Award-Winning Baristas',
-    text: 'Our team holds multiple India Latte Art and Brewers Cup finalist titles.',
+    title: "Award-Winning Baristas",
+    text: "Our team holds multiple India Latte Art and Brewers Cup finalist titles.",
   },
   {
     icon: HeartHandshake,
-    title: 'Warm Hospitality',
-    text: 'We remember your name, your order, and your favourite corner table every visit.',
+    title: "Warm Hospitality",
+    text: "We remember your name, your order, and your favourite corner table every visit.",
   },
   {
     icon: Sparkles,
-    title: 'Live Music Nights',
-    text: 'Sufi, acoustic, and open mic sessions every weekend in our intimate performance space.',
+    title: "Live Music Nights",
+    text: "Sufi, acoustic, and open mic sessions every weekend in our intimate performance space.",
   },
 ];
 
@@ -85,7 +85,10 @@ export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    const t = setInterval(() => setHeroIdx((p) => (p + 1) % heroImages.length), 6000);
+    const t = setInterval(
+      () => setHeroIdx((p) => (p + 1) % heroImages.length),
+      6000,
+    );
     return () => clearInterval(t);
   }, []);
 
@@ -100,7 +103,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
+            transition={{ duration: 1, ease: "easeInOut" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -137,7 +140,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.5 }}
-            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream-100/85 text-shadow-sm sm:text-xl"
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream-100/80 text-shadow-sm sm:text-xl"
           >
             Where every cup blooms. A premium artisan cafe serving single-origin
             coffee, fresh bakery, and all-day breakfast in the heart of Banjara
@@ -163,22 +166,24 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
-            className="mt-14 flex items-center justify-center gap-2 text-cream-100/60"
+            className="mt-20 flex items-center justify-center gap-2 text-cream-100/60"
           >
             <ChevronDown className="h-5 w-5 animate-bounce" />
-            <span className="text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
+            <span className="text-xs uppercase tracking-[0.2em]">
+              Scroll to explore
+            </span>
           </motion.div>
         </div>
 
         {/* Hero dots */}
-        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        <div className="absolute bottom-12 left-1/2 z-10 flex -translate-x-1/2 gap-2">
           {heroImages.map((_, i) => (
             <button
               key={i}
               aria-label={`Slide ${i + 1}`}
               onClick={() => setHeroIdx(i)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === heroIdx ? 'w-8 bg-gold-400' : 'w-2 bg-cream-100/40'
+                i === heroIdx ? "w-8 bg-gold-400" : "w-2 bg-cream-100/40"
               }`}
             />
           ))}
@@ -267,7 +272,7 @@ export default function HomePage() {
                   <div className="font-serif text-4xl font-bold text-gradient-gold sm:text-5xl">
                     <AnimatedCounter
                       value={s.value}
-                      suffix={s.value >= 1000 ? '+' : ''}
+                      suffix={s.value >= 1000 ? "+" : ""}
                     />
                   </div>
                   <p className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-cream-200/60">
@@ -297,7 +302,7 @@ export default function HomePage() {
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-coffee-950/60 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -344,24 +349,24 @@ export default function HomePage() {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {[
               {
-                tag: 'Happy Hour',
-                title: 'Buy 1 Get 1 Coffee',
-                time: '4 PM – 6 PM, Weekdays',
-                desc: 'Any signature or classic coffee, on the house. Because afternoons deserve a second cup.',
+                tag: "Happy Hour",
+                title: "Buy 1 Get 1 Coffee",
+                time: "4 PM – 6 PM, Weekdays",
+                desc: "Any signature or classic coffee, on the house. Because afternoons deserve a second cup.",
                 icon: Coffee,
               },
               {
-                tag: 'Monsoon Special',
-                title: 'Filter Kaapi + Pakora',
-                time: 'All day, while it rains',
-                desc: 'Authentic South Indian filter coffee paired with hot onion pakoras. The Hyderabad monsoon essential.',
+                tag: "Monsoon Special",
+                title: "Filter Kaapi + Pakora",
+                time: "All day, while it rains",
+                desc: "Authentic South Indian filter coffee paired with hot onion pakoras. The Hyderabad monsoon essential.",
                 icon: Sparkles,
               },
               {
-                tag: 'Bakery Deal',
-                title: 'Croissant + Latte',
-                time: 'Before 11 AM',
-                desc: 'A warm almond butter croissant with any latte. The perfect start to your morning, for Rs. 299.',
+                tag: "Bakery Deal",
+                title: "Croissant + Latte",
+                time: "Before 11 AM",
+                desc: "A warm almond butter croissant with any latte. The perfect start to your morning, for Rs. 299.",
                 icon: Croissant,
               },
             ].map((offer, i) => (
@@ -397,21 +402,24 @@ export default function HomePage() {
             title="A Glimpse Inside"
             description="Warm interiors, garden seating, and the little details that make Brew & Bloom feel like home."
           />
-          <div className="mt-14 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-            {galleryImages.slice(0, 6).map((img, i) => (
+          <div className="mt-14 grid grid-flow-dense auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
+            {galleryImages.slice(0, 11).map((img, i) => (
               <Reveal
                 key={i}
                 delay={i * 0.06}
-                className={img.span ? 'col-span-2 row-span-2' : ''}
+                className={`h-full min-h-0 ${
+                  img.span ? "col-span-2 row-span-2" : "col-span-1 row-span-1"
+                }`}
               >
-                <div className="group relative h-full w-full overflow-hidden rounded-2xl">
+                <div className="group relative h-full min-h-0 w-full overflow-hidden rounded-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt={img.alt || "Gallery image"}
+                    loading={i < 4 ? "eager" : "lazy"}
+                    className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
+
                   <div className="absolute inset-0 bg-coffee-950/0 transition-colors duration-500 group-hover:bg-coffee-950/30" />
                 </div>
               </Reveal>
@@ -441,7 +449,10 @@ export default function HomePage() {
                   <Quote className="absolute right-6 top-6 h-10 w-10 text-coffee-100" />
                   <div className="flex gap-1">
                     {Array.from({ length: t.rating }).map((_, s) => (
-                      <Star key={s} className="h-4 w-4 fill-gold-400 text-gold-400" />
+                      <Star
+                        key={s}
+                        className="h-4 w-4 fill-gold-400 text-gold-400"
+                      />
                     ))}
                   </div>
                   <p className="mt-4 text-base leading-relaxed text-coffee-800/85">
@@ -595,16 +606,20 @@ export default function HomePage() {
                         {faq.question}
                       </span>
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-coffee-100 text-coffee-700 transition-colors">
-                        {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                        {open ? (
+                          <Minus className="h-4 w-4" />
+                        ) : (
+                          <Plus className="h-4 w-4" />
+                        )}
                       </span>
                     </button>
                     <AnimatePresence initial={false}>
                       {open && (
                         <motion.div
                           initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
+                          animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: 'easeInOut' }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
                         >
                           <p className="px-6 pb-5 text-sm leading-relaxed text-coffee-700/80">
                             {faq.answer}
@@ -642,8 +657,8 @@ export default function HomePage() {
                 Your Table is Waiting
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-lg text-cream-100/80">
-                Book a table for brunch, dinner, or a quiet coffee break. Walk-ins
-                are welcome, but weekends fill fast.
+                Book a table for brunch, dinner, or a quiet coffee break.
+                Walk-ins are welcome, but weekends fill fast.
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link href="/contact" className="btn-gold w-full sm:w-auto">

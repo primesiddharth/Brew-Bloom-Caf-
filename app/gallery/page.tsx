@@ -1,41 +1,43 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
-import PageHero from '@/components/site/page-hero';
-import Reveal from '@/components/site/reveal';
-import { galleryImages } from '@/lib/data';
-import { cn } from '@/lib/utils';
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import PageHero from "@/components/site/page-hero";
+import Reveal from "@/components/site/reveal";
+import { galleryImages } from "@/lib/data";
 
 export default function GalleryPage() {
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   const close = useCallback(() => setLightbox(null), []);
   const next = useCallback(
-    () => setLightbox((p) => (p === null ? null : (p + 1) % galleryImages.length)),
-    []
+    () =>
+      setLightbox((p) => (p === null ? null : (p + 1) % galleryImages.length)),
+    [],
   );
   const prev = useCallback(
     () =>
       setLightbox((p) =>
-        p === null ? null : (p - 1 + galleryImages.length) % galleryImages.length
+        p === null
+          ? null
+          : (p - 1 + galleryImages.length) % galleryImages.length,
       ),
-    []
+    [],
   );
 
   useEffect(() => {
     if (lightbox === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') next();
-      if (e.key === 'ArrowLeft') prev();
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
     };
-    window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
     };
   }, [lightbox, close, next, prev]);
 
@@ -51,29 +53,53 @@ export default function GalleryPage() {
 
       <section className="section-pad bg-cream-50">
         <div className="container-cafe">
-          {/* Masonry grid */}
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
-            {galleryImages.map((img, i) => (
-              <Reveal key={i} delay={(i % 3) * 0.08}>
-                <button
-                  onClick={() => setLightbox(i)}
-                  className="group relative block w-full overflow-hidden rounded-2xl"
+          <div
+            className="
+        grid
+        auto-rows-[100px]
+        grid-cols-1
+        gap-4
+        sm:grid-cols-2
+        lg:grid-cols-3
+        lg:auto-rows-[110px]
+      "
+          >
+            {galleryImages.map((img, i) => {
+              const sizeClass =
+                img.size === "large"
+                  ? "row-span-4"
+                  : img.size === "medium"
+                    ? "row-span-3"
+                    : "row-span-2";
+
+              return (
+                <Reveal
+                  key={i}
+                  delay={(i % 3) * 0.08}
+                  className={`min-h-0 ${sizeClass}`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-coffee-950/0 transition-all duration-300 group-hover:bg-coffee-950/40">
-                    <span className="flex h-12 w-12 scale-50 items-center justify-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
-                      <ZoomIn className="h-5 w-5" />
-                    </span>
-                  </div>
-                </button>
-              </Reveal>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => setLightbox(i)}
+                    className="group relative h-full w-full overflow-hidden rounded-2xl"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.src}
+                      alt={img.alt || `Gallery image ${i + 1}`}
+                      loading={i < 6 ? "eager" : "lazy"}
+                      className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+
+                    <div className="absolute inset-0 flex items-center justify-center bg-coffee-950/0 transition-all duration-300 group-hover:bg-coffee-950/40">
+                      <span className="flex h-12 w-12 scale-50 items-center justify-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                        <ZoomIn className="h-5 w-5" />
+                      </span>
+                    </div>
+                  </button>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

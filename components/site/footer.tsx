@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { cafeInfo } from "@/lib/data";
 import { navLinks } from "@/lib/nav";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -27,9 +28,15 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/30 bg-coffee-800 text-gold-300">
-                <Coffee className="h-5 w-5" />
-              </span>
+              <div className="relative h-10 w-10 shrink-0">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="Brew & Bloom"
+                  fill
+                  priority
+                  className="object-contain rounded-xl"
+                />
+              </div>
               <span className="flex flex-col leading-none">
                 <span className="font-serif text-xl font-bold text-cream-50">
                   Brew &amp; Bloom

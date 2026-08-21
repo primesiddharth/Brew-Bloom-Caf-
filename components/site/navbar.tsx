@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Coffee, Menu as MenuIcon, X, Phone } from 'lucide-react';
 import { navLinks } from '@/lib/nav';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -46,16 +47,15 @@ export default function Navbar() {
       >
         <nav className="container-cafe flex items-center justify-between">
           <Link href="/" className="group flex items-center gap-2.5">
-            <span
-              className={cn(
-                'flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500',
-                solid
-                  ? 'border-coffee-700/30 bg-coffee-700 text-cream-50'
-                  : 'border-white/30 bg-white/10 text-cream-50 backdrop-blur-md'
-              )}
-            >
-              <Coffee className="h-5 w-5" />
-            </span>
+            <div className="relative h-10 w-10 shrink-0">
+            <Image
+              src="/images/logo.jpg"
+              alt="Brew & Bloom"
+              fill
+              priority
+              className="object-contain rounded-xl"
+            />
+          </div>
             <span className="flex flex-col leading-none">
               <span
                 className={cn(

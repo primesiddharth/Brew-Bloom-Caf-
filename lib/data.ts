@@ -96,7 +96,24 @@ export const menuItems: MenuItem[] = [
   { id: 'b2', name: 'Idli Vada Combo', category: 'breakfast', price: 220, description: 'Steamed rice cakes, lentil vada, sambar, and coconut chutney.', image: 'https://images.pexels.com/photos/37867687/pexels-photo-37867687.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true },
   { id: 'b3', name: 'Garden Shakshuka', category: 'breakfast', price: 340, description: 'Poached eggs in spiced tomato-pepper sauce with toasted sourdough.', image: 'https://images.pexels.com/photos/33039946/pexels-photo-33039946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: false },
   { id: 'b4', name: 'Uttapam Stack', category: 'breakfast', price: 260, description: 'Thick rice-and-lentil pancakes topped with onion and tomato.', image: 'https://images.pexels.com/photos/17869140/pexels-photo-17869140.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true },
-  // Sandwiches
+ { 
+  id: 'b4', 
+  name: 'Masala Dosa', 
+  category: 'breakfast', 
+  price: 240, 
+  description: 'Crispy South Indian crepe filled with spiced potato masala, served with sambar and chutney.', 
+  image: 'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&cs=tinysrgb&w=940', 
+  veg: true 
+},
+{ 
+  id: 'b5', 
+  name: 'Medu Vada', 
+  category: 'breakfast', 
+  price: 180, 
+  description: 'Crispy golden lentil fritters served with warm sambar and fresh coconut chutney.', 
+  image: 'https://images.pexels.com/photos/37941274/pexels-photo-37941274.jpeg', 
+  veg: true 
+},
   { id: 'sw1', name: 'Grilled Paneer Tikka Sandwich', category: 'sandwiches', price: 240, description: 'Spiced paneer, mint chutney, and peppers on grilled sourdough.', image: 'https://images.pexels.com/photos/15076691/pexels-photo-15076691.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true, popular: true },
   { id: 'sw2', name: 'Chicken Club Multigrain', category: 'sandwiches', price: 290, description: 'Grilled chicken, egg, bacon, lettuce, and aioli on multigrain.', image: 'https://images.pexels.com/photos/34421469/pexels-photo-34421469.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: false },
   // Burgers
@@ -110,7 +127,7 @@ export const menuItems: MenuItem[] = [
   { id: 'pa2', name: 'Creamy Alfredo Penne', category: 'pasta', price: 360, description: 'Penne in a parmesan cream sauce with grilled chicken.', image: 'https://images.pexels.com/photos/6223235/pexels-photo-6223235.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: false },
   // Salads
   { id: 'sa1', name: 'Garden Buddha Bowl', category: 'salads', price: 290, description: 'Quinoa, roasted vegetables, chickpeas, and tahini dressing.', image: 'https://images.pexels.com/photos/842545/pexels-photo-842545.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true, popular: true },
-  { id: 'sa2', name: 'Grilled Chicken Caesar', category: 'salads', price: 330, description: 'Crisp romaine, grilled chicken, croutons, and parmesan.', image: 'https://images.pexels.com/photos/35672946/pexels-photo-35672946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: false },
+  // { id: 'sa2', name: 'Grilled Chicken Caesar', category: 'salads', price: 330, description: 'Crisp romaine, grilled chicken, croutons, and parmesan.', image: 'https://images.pexels.com/photos/35672946/pexels-photo-35672946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: false },
   // Desserts
   { id: 'd1', name: 'Molten Chocolate Lava', category: 'desserts', price: 240, description: 'Warm dark chocolate cake with a flowing centre and vanilla gelato.', image: 'https://images.pexels.com/photos/28402363/pexels-photo-28402363.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true, popular: true },
   { id: 'd2', name: 'Berry Chocolate Slice', category: 'desserts', price: 260, description: 'Rich chocolate cake layered with fresh seasonal berries.', image: 'https://images.pexels.com/photos/12927134/pexels-photo-12927134.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', veg: true },
@@ -134,7 +151,7 @@ export const galleryImages: GalleryImage[] = [
   { src: 'https://images.pexels.com/photos/28402363/pexels-photo-28402363.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Decadent chocolate cake slice on a white plate' },
   { src: 'https://images.pexels.com/photos/2079452/pexels-photo-2079452.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Cozy cafe interior with wooden bookshelves and teal decor' },
   { src: 'https://images.pexels.com/photos/32802349/pexels-photo-32802349.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Croissant on a plate with coffee', span: true },
-  { src: 'https://images.pexels.com/photos/5047013/pexels-photo-5047013.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Two friends smiling and enjoying coffee together' },
+  { src: 'https://images.pexels.com/photos/37134614/pexels-photo-37134614.jpeg', alt: 'image' },
   { src: 'https://images.pexels.com/photos/29856692/pexels-photo-29856692.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Atmospheric outdoor cafe with warm lighting' },
   { src: 'https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Latte with heart-shaped latte art on a wooden table' },
   { src: 'https://images.pexels.com/photos/31890551/pexels-photo-31890551.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Coffee beans pouring from an industrial roaster', span: true },
@@ -320,7 +337,7 @@ export const team: TeamMember[] = [
     name: 'Chef Arjun Nair',
     role: 'Head Chef & Co-Founder',
     bio: 'Trained at Le Cordon Bleu, Arjun returned to Hyderabad to reimagine cafe food with local soul. He sources produce from farms across Telangana and Andhra every morning.',
-    image: 'https://images.pexels.com/photos/6050330/pexels-photo-6050330.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'https://images.pexels.com/photos/15963714/pexels-photo-15963714.jpeg',
     specialties: ['All-Day Breakfast', 'Wood-Fired Pizza', 'Seasonal Specials'],
   },
   {

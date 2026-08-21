@@ -191,7 +191,7 @@ export default function AboutPage() {
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-top object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-coffee-950/60 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6">
